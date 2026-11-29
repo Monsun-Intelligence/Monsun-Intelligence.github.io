@@ -49,4 +49,6 @@ jobs:
             exit 0
           fi
           git commit -m "Deploy labs docs to monsun.io/labs [skip ci]"
+          # main may move while the job builds; rebase then push.
+          git pull --rebase origin main
           git push origin HEAD:main
