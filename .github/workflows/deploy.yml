@@ -39,7 +39,7 @@ jobs:
           git clone --depth 1 https://github.com/monsun-labs/monsun-labs.github.io.git /tmp/monsun-labs
           pip install zensical
           cd /tmp/monsun-labs
-          zensical build --clean
+          python scripts/build_site.py
 
       - name: 🚀 Deploy to main branch
         run: |
