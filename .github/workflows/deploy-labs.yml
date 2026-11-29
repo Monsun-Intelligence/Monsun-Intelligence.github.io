@@ -18,12 +18,26 @@ jobs:
           ref: main
           fetch-depth: 0
 
+      - name: Resolve Labs source ref
+        id: labs-ref
+        env:
+          DISPATCH_SHA: ${{ github.event.client_payload.labs_sha }}
+        run: |
+          set -euo pipefail
+          if [ -n "${DISPATCH_SHA:-}" ]; then
+            echo "ref=${DISPATCH_SHA}" >> "$GITHUB_OUTPUT"
+            echo "Using Labs SHA from dispatch payload: ${DISPATCH_SHA}"
+          else
+            echo "ref=main" >> "$GITHUB_OUTPUT"
+            echo "No labs_sha in payload — using Labs main"
+          fi
+
       - name: Checkout Monsun Labs source
         uses: actions/checkout@v4
         with:
           repository: monsun-labs/monsun-labs.github.io
           path: monsun-labs
-          ref: main
+          ref: ${{ steps.labs-ref.outputs.ref }}
 
       - uses: actions/setup-python@v5
         with:
