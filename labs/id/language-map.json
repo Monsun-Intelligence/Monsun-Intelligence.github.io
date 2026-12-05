@@ -1,0 +1,22 @@
+{
+  "en_root": "https://monsun.io/labs/",
+  "id_root": "https://monsun.io/labs/id/",
+  "pages": {
+    "": "index.md",
+    "tutorials/": "tutorials/index.md",
+    "tutorials/extract-point/": "tutorials/extract-point/index.md",
+    "tutorials/extract-point/body/": "tutorials/extract-point/body.md",
+    "open-data/": "open-data/index.md",
+    "community/": "community/index.md",
+    "LICENSE-CONTENT/": "LICENSE-CONTENT.md"
+  },
+  "statuses": {
+    "": "translated",
+    "tutorials/": "translated",
+    "tutorials/extract-point/": "translated",
+    "tutorials/extract-point/body/": "stub",
+    "open-data/": "translated",
+    "community/": "translated",
+    "LICENSE-CONTENT/": "translated"
+  }
+}
