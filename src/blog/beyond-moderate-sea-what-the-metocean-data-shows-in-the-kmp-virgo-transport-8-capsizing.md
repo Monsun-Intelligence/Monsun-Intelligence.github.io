@@ -8,7 +8,7 @@ description: Monsun examines wind, waves, and ocean currents around Java Sea Mas
 
 **An Independent Metocean Analysis of Masalembo Waters and the Eastern Java Sea**
 
-![KM Virgo Transport 8 at sea](https://awsimages.detik.net.id/community/media/visual/2026/09/13/potret-udara-kapal-virgo-transport-8-yang-terbalik-usai-hilang-kontak-di-laut-jawa-dokbasarnas-1789305610316_169.jpeg?w=700&q=90)
+
 *KMP Virgo Transport 8 (IMO 8625179) during capsizing at sea. Photo via Detik.com.*
 
 
