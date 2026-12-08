@@ -1,0 +1,2106 @@
+
+
+
+<!doctype html>
+<html lang="id" class="no-js">
+  <head>
+    
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  
+    <meta name="description" content="Pelajari analitik metocean dari data terbuka. Gratis selamanya.">
+  
+  
+    <meta name="author" content="Monsun Labs">
+  
+  
+    <link rel="canonical" href="https://monsun.io/labs/id/tutorials/extract-point/">
+  
+  
+    <link rel="prev" href="../">
+  
+  
+    <link rel="next" href="../../open-data/">
+  
+  
+  
+  
+  
+  
+  
+  <link rel="alternate" href="https://monsun.io/labs/tutorials/extract-point/" hreflang="en">
+  
+    <link rel="alternate" href="https://monsun.io/labs/id/tutorials/extract-point/" hreflang="id">
+  
+  <link rel="alternate" href="https://monsun.io/labs/tutorials/extract-point/" hreflang="x-default">
+  
+  <link rel="icon" href="../../assets/images/favicon.png">
+  <meta name="generator" content="zensical-0.1.5">
+
+    
+      
+        <title>Ekstraksi Titik - Monsun Labs</title>
+      
+    
+    
+      
+        
+      
+      <link rel="stylesheet" href="../../assets/stylesheets/modern/main.5cb9f1ba.min.css">
+      
+        
+          
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/modern/palette.b60ce83d.min.css">
+      
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Inter:300,300i,400,400i,500,500i,700,700i%7CJetBrains+Mono:400,400i,700,700i&amp;display=fallback">
+        <style>:root{--md-text-font:"Inter";--md-code-font:"JetBrains Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../stylesheets/home.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_scope.pathname.endsWith("/")||(__md_scope=new URL(__md_scope.pathname+"/",location)),__md_hash=e=>[...e].reduce(((e,t)=>(e<<5)-e+t.charCodeAt(0)),0),__md_get=(e,t=localStorage,_=__md_scope)=>JSON.parse(t.getItem(_.pathname+"."+e)),__md_set=(e,t,_=localStorage,a=__md_scope)=>{try{_.setItem(a.pathname+"."+e,JSON.stringify(t))}catch(e){}},document.documentElement.setAttribute("data-platform",navigator.platform)</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer" aria-hidden="true"></label>
+    <div data-md-component="skip">
+      <a href="#__skip" class="md-skip">
+        Lewati ke isi
+      </a>
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow md-header--lifted" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../.." title="Monsun Labs" class="md-header__button md-logo" aria-label="Monsun Labs" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-book-open" viewBox="0 0 24 24"><path d="M12 5v16M20.001 19A2 2 0 0 0 22 17V5a2 2 0 0 0-1.999-2L16 3.002A5 5 0 0 0 12 5a5 5 0 0 0-4-2H4a2 2 0 0 0-2 2v12a2 2 0 0 0 1.999 2H8a5 5 0 0 1 4 2 5 5 0 0 1 4-2z"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-menu" viewBox="0 0 24 24"><path d="M4 5h16M4 12h16M4 19h16"/></svg>
+      <span class="md-visually-hidden">Navigasi</span>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Monsun Labs
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Ekstraksi Titik
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="None" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Beralih ke mode gelap"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Beralih ke mode gelap" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="None" data-md-color-scheme="slate" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Beralih ke mode terang"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Beralih ke mode terang" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-moon" viewBox="0 0 24 24"><path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+      <div class="md-header__option">
+  <div class="md-select">
+    
+    <button class="md-header__button md-icon" aria-label="Pilih bahasa">
+      <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-languages" viewBox="0 0 24 24"><path d="m5 8 6 6M4 14l6-6 2-3M2 5h12M7 2h1M22 22l-5-10-5 10M14 18h6"/></svg>
+    </button>
+    <div class="md-select__inner">
+      <ul class="md-select__list">
+        
+          <li class="md-select__item">
+            <a href="https://monsun.io/labs/" hreflang="en" class="md-select__link">
+              English
+            </a>
+          </li>
+        
+          <li class="md-select__item">
+            <a href="https://monsun.io/labs/id/" hreflang="id" class="md-select__link">
+              Bahasa Indonesia
+            </a>
+          </li>
+        
+      </ul>
+    </div>
+  </div>
+</div>
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-search" viewBox="0 0 24 24"><path d="m21 21-4.34-4.34"/><circle cx="11" cy="11" r="8"/></svg>
+          <span class="md-visually-hidden">Cari</span>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog" aria-label="Cari">
+  <button type="button" class="md-search__button">
+    Cari
+  </button>
+</div>
+      
+    
+    <div class="md-header__source">
+      
+        <a href="https://github.com/monsun-labs/monsun-labs.github.io" title="Ke repositori" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc.--><path fill="currentColor" d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    GitHub
+  </div>
+</a>
+      
+    </div>
+  </nav>
+  
+    
+      
+<nav class="md-tabs" aria-label="Tab" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../.." class="md-tabs__link">
+        
+  
+  Beranda
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+    
+  
+  
+    
+      
+      
+        
+          
+        
+      
+        
+      
+    
+    
+    
+    
+      <li class="md-tabs__item md-tabs__item--active">
+        <a href="../" class="md-tabs__link">
+          
+  
+  Tutorial
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+      
+      
+        
+          
+        
+      
+    
+    
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../open-data/" class="md-tabs__link">
+          
+  
+  Tumpukan Data Terbuka
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+      
+      
+        
+          
+        
+      
+    
+    
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../community/" class="md-tabs__link">
+          
+  
+  Komunitas
+
+        </a>
+      </li>
+    
+  
+
+      
+    </ul>
+  </div>
+</nav>
+    
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navigasi" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="Monsun Labs" class="md-nav__button md-logo" aria-label="Monsun Labs" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-book-open" viewBox="0 0 24 24"><path d="M12 5v16M20.001 19A2 2 0 0 0 22 17V5a2 2 0 0 0-1.999-2L16 3.002A5 5 0 0 0 12 5a5 5 0 0 0-4-2H4a2 2 0 0 0-2 2v12a2 2 0 0 0 1.999 2H8a5 5 0 0 1 4 2 5 5 0 0 1 4-2z"/></svg>
+
+    </a>
+    Monsun Labs
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/monsun-labs/monsun-labs.github.io" title="Ke repositori" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc.--><path fill="currentColor" d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    GitHub
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+    <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-waves" viewBox="0 0 24 24"><path d="M2 12q2.5 2 5 0t5 0 5 0 5 0M2 19q2.5 2 5 0t5 0 5 0 5 0M2 5q2.5 2 5 0t5 0 5 0 5 0"/></svg>
+  
+  <span class="md-ellipsis">
+    
+  
+  Beranda
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+      
+    
+    
+      
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" checked>
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../" class="md-nav__link ">
+              
+  
+  
+    <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-book-open" viewBox="0 0 24 24"><path d="M12 5v16M20.001 19A2 2 0 0 0 22 17V5a2 2 0 0 0-1.999-2L16 3.002A5 5 0 0 0 12 5a5 5 0 0 0-4-2H4a2 2 0 0 0-2 2v12a2 2 0 0 0 1.999 2H8a5 5 0 0 1 4 2 5 5 0 0 1 4-2z"/></svg>
+  
+  <span class="md-ellipsis">
+    
+  
+  Tutorial
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_2" id="__nav_2_label" tabindex="">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="true">
+            <label class="md-nav__title" for="__nav_2">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Tutorial
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+              
+                
+                  
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+    <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-crosshair" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M22 12h-4M6 12H2M12 6V2M12 22v-4"/></svg>
+  
+  <span class="md-ellipsis">
+    
+  
+  Ekstraksi Titik
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="././" class="md-nav__link md-nav__link--active">
+        
+  
+  
+    <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-crosshair" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M22 12h-4M6 12H2M12 6V2M12 22v-4"/></svg>
+  
+  <span class="md-ellipsis">
+    
+  
+  Ekstraksi Titik
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+
+<nav class="md-nav md-nav--secondary" aria-label="Daftar isi">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Daftar isi
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#permasalahan" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Permasalahan
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#yang-akan-anda-pelajari" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Yang akan Anda pelajari
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#prasyarat" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Prasyarat
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#menjalankan-tutorial" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Menjalankan tutorial
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#ringkasan-tutorial" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Ringkasan tutorial
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Ringkasan tutorial">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#step-0-penyiapan-lingkungan" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Step 0 — Penyiapan lingkungan
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#section-1-cara-kerja-data-bergrid" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Section 1 — Cara kerja data bergrid
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Section 1 — Cara kerja data bergrid">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#11-model-data" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        1.1 Model data
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#12-lazy-vs-eager-loading" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        1.2 Lazy vs eager loading
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#13-sel-vs-isel-vs-interp" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        1.3 <code>sel</code> vs <code>isel</code> vs <code>interp</code>
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#section-2-data" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Section 2 — Data
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#section-3-empat-metode-ekstraksi" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Section 3 — Empat metode ekstraksi
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Section 3 — Empat metode ekstraksi">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#method-1-naif-pola-yang-salah" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Method 1 — Naif (pola yang salah)
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#method-2-xarray-lazy-sel-rekomendasi-default" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Method 2 — xarray lazy + <code>.sel()</code> ✅ rekomendasi default
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#method-3-xarray-dask" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Method 3 — xarray + Dask
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#kapan-memakai-dask" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Kapan memakai Dask
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#method-4-interpolasi-bilinear-saat-presisi-penting" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Method 4 — Interpolasi bilinear (saat presisi penting)
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#section-4-pasca-pemrosesan-dan-ekspor" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Section 4 — Pasca-pemrosesan dan ekspor
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Section 4 — Pasca-pemrosesan dan ekspor">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#kolom-yang-tersedia-setelah-ekstraksi" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Kolom yang tersedia setelah ekstraksi
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ringkasan-keluaran-laut-natuna-2024" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Ringkasan keluaran (Laut Natuna, 2024)
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#plot-deret-waktu-quick-look" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Plot deret waktu quick-look
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#section-5-benchmark-kecepatan-dan-memori" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Section 5 — Benchmark: kecepatan dan memori
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#section-6-statistik-lokasi" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Section 6 — Statistik lokasi
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#struktur-repo" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Struktur repo
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#fungsi-utama-di-extract_utilspy" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Fungsi utama di <code>extract_utils.py</code>
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#open-data" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Open data
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#penafian" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Penafian
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+    
+    
+    
+      
+      
+    
+    
+      
+        
+        
+      
+    
+    <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
+      
+        
+  
+  
+  
+  
+    <a href="../../open-data/" class="md-nav__link">
+      
+  
+  
+    <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-database" viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14a9 3 0 0 0 18 0V5"/><path d="M3 12a9 3 0 0 0 18 0"/></svg>
+  
+  <span class="md-ellipsis">
+    
+  
+  Tumpukan Data Terbuka
+
+    
+  </span>
+  
+  
+
+      
+    </a>
+  
+
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+    
+    
+    
+      
+      
+    
+    
+      
+        
+        
+      
+    
+    <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
+      
+        
+  
+  
+  
+  
+    <a href="../../community/" class="md-nav__link">
+      
+  
+  
+    <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-users" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2M16 3.128a4 4 0 0 1 0 7.744M22 21v-2a4 4 0 0 0-3-3.87"/><circle cx="9" cy="7" r="4"/></svg>
+  
+  <span class="md-ellipsis">
+    
+  
+  Komunitas
+
+    
+  </span>
+  
+  
+
+      
+    </a>
+  
+
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  
+                    
+                    
+                    
+                      
+                    
+                    
+                      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+                      <div class="md-sidebar-button__wrapper">
+                        <label class="md-sidebar-button" for="__toc"></label>
+                      </div>
+                    
+                  
+                  <div class="md-sidebar__inner">
+                    
+
+
+<nav class="md-nav md-nav--secondary" aria-label="Daftar isi">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Daftar isi
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#permasalahan" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Permasalahan
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#yang-akan-anda-pelajari" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Yang akan Anda pelajari
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#prasyarat" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Prasyarat
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#menjalankan-tutorial" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Menjalankan tutorial
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#ringkasan-tutorial" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Ringkasan tutorial
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Ringkasan tutorial">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#step-0-penyiapan-lingkungan" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Step 0 — Penyiapan lingkungan
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#section-1-cara-kerja-data-bergrid" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Section 1 — Cara kerja data bergrid
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Section 1 — Cara kerja data bergrid">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#11-model-data" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        1.1 Model data
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#12-lazy-vs-eager-loading" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        1.2 Lazy vs eager loading
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#13-sel-vs-isel-vs-interp" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        1.3 <code>sel</code> vs <code>isel</code> vs <code>interp</code>
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#section-2-data" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Section 2 — Data
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#section-3-empat-metode-ekstraksi" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Section 3 — Empat metode ekstraksi
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Section 3 — Empat metode ekstraksi">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#method-1-naif-pola-yang-salah" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Method 1 — Naif (pola yang salah)
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#method-2-xarray-lazy-sel-rekomendasi-default" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Method 2 — xarray lazy + <code>.sel()</code> ✅ rekomendasi default
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#method-3-xarray-dask" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Method 3 — xarray + Dask
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#kapan-memakai-dask" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Kapan memakai Dask
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#method-4-interpolasi-bilinear-saat-presisi-penting" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Method 4 — Interpolasi bilinear (saat presisi penting)
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#section-4-pasca-pemrosesan-dan-ekspor" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Section 4 — Pasca-pemrosesan dan ekspor
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Section 4 — Pasca-pemrosesan dan ekspor">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#kolom-yang-tersedia-setelah-ekstraksi" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Kolom yang tersedia setelah ekstraksi
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ringkasan-keluaran-laut-natuna-2024" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Ringkasan keluaran (Laut Natuna, 2024)
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#plot-deret-waktu-quick-look" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Plot deret waktu quick-look
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#section-5-benchmark-kecepatan-dan-memori" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Section 5 — Benchmark: kecepatan dan memori
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#section-6-statistik-lokasi" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Section 6 — Statistik lokasi
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#struktur-repo" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Struktur repo
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#fungsi-utama-di-extract_utilspy" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Fungsi utama di <code>extract_utils.py</code>
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#open-data" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Open data
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#penafian" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Penafian
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+                
+
+
+
+  
+
+
+  <nav class="md-path" aria-label="Navigasi" >
+    <ol class="md-path__list">
+      
+        
+  
+  
+    <li class="md-path__item">
+      <a href="../.." class="md-path__link">
+        
+  
+  <span class="md-ellipsis">
+    Beranda
+  </span>
+
+      </a>
+    </li>
+  
+
+      
+      
+        
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+    
+    
+    
+    
+      <li class="md-path__item">
+        <a href="../" class="md-path__link">
+          
+  
+  <span class="md-ellipsis">
+    Tutorial
+  </span>
+
+        </a>
+      </li>
+    
+  
+
+      
+    </ol>
+  </nav>
+
+              
+              <article class="md-content__inner md-typeset">
+                <a id="__skip" tabindex="-1"></a>
+                
+                  
+
+  
+    <a href="https://github.com/monsun-labs/monsun-labs.github.io/edit/main/docs-id/tutorials/extract-point/index.md" title="Ubah halaman ini" class="md-content__button md-icon" rel="edit">
+      
+      <span aria-hidden="true">
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-file-pen" viewBox="0 0 24 24"><path d="M12.659 22H18a2 2 0 0 0 2-2V8a2.4 2.4 0 0 0-.706-1.706l-3.588-3.588A2.4 2.4 0 0 0 14 2H6a2 2 0 0 0-2 2v9.34"/><path d="M14 2v5a1 1 0 0 0 1 1h5M10.378 12.622a1 1 0 0 1 3 3.003L8.36 20.637a2 2 0 0 1-.854.506l-2.867.837a.5.5 0 0 1-.62-.62l.836-2.869a2 2 0 0 1 .506-.853z"/></svg>
+      </span>
+      <span class="md-visually-hidden">Ubah halaman ini</span>
+    </a>
+  
+  
+
+
+<h1 id="mengekstrak-deret-waktu-titik-dari-era5">Mengekstrak Deret Waktu Titik dari ERA5<a class="headerlink" href="#mengekstrak-deret-waktu-titik-dari-era5" title="Permanent link">&para;</a></h1>
+<p>Pelajari cara mengekstrak parameter gelombang dan angin di lokasi tertentu menggunakan Python, xarray, dan Dask, tanpa memuat seluruh dataset bergrid ke memori tanpa perlu.</p>
+<p><a href="https://colab.research.google.com/github/monsun-labs/extract-point/blob/main/notebooks/extract_point.ipynb"><img alt="Open In Colab" src="https://colab.research.google.com/assets/colab-badge.svg" /></a>
+&nbsp;
+<a class="md-button" href="https://github.com/monsun-labs/extract-point">Lihat di GitHub <span aria-hidden="true" class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc.--><path fill="currentColor" d="M216.5 362.5c-66-8-112.5-55.5-112.5-117 0-25 9-52 24-70-6.5-16.5-5.5-51.5 2-66 20-2.5 47 8 63 22.5 19-6 39-9 63.5-9s44.5 3 62.5 8.5c15.5-14 43-24.5 63-22 7 13.5 8 48.5 1.5 65.5 16 19 24.5 44.5 24.5 70.5 0 61.5-46.5 108-113.5 116.5 17 11 28.5 35 28.5 62.5v52c0 15 12.5 23.5 27.5 17.5C441 459.5 512 369 512 257 512 115.5 397 0 255.5 0S0 115.5 0 257c0 111 70.5 203 165.5 237.5 13.5 5 26.5-4 26.5-17.5v-40c-7 3-16 5-24 5-33 0-52.5-18-66.5-51.5-5.5-13.5-11.5-21.5-23-23-6-.5-8-3-8-6 0-6 10-10.5 20-10.5 14.5 0 27 9 40 27.5 10 14.5 20.5 21 33 21s20.5-4.5 32-16c8.5-8.5 15-16 21-21"/></svg></span></a></p>
+<hr />
+<h2 id="permasalahan">Permasalahan<a class="headerlink" href="#permasalahan" title="Permanent link">&para;</a></h2>
+<p>Bayangkan Anda membutuhkan tinggi gelombang signifikan (Hs), periode puncak gelombang (Tp), dan kecepatan angin per jam di lokasi lepas pantai di Laut Natuna, sekitar 4°N, 108°E.</p>
+<p>Sumber datanya adalah ERA5, yang menyediakan variabel-variabel tersebut sebagai dataset bergrid yang mencakup area jauh lebih luas. Alih-alih tabel sederhana berisi observasi di lokasi Anda, Anda bekerja dengan array multidimensi yang memuat dimensi lintang, bujur, dan waktu.</p>
+<p>Untuk satu dekade data per jam, bahkan tugas ekstraksi yang relatif kecil dapat melibatkan beberapa gigabyte data. Arsip yang lebih panjang itulah skenario yang mendorong tutorial ini — notebook sendiri berjalan pada file sampel <strong>2024</strong> (~118 MB) agar Anda dapat mengikuti setiap langkah tanpa unduhan multi-GB.</p>
+<p>Namun Anda hanya membutuhkan deret waktu di satu lokasi.</p>
+<p>Di sinilah cara Anda mengakses dataset menjadi penting. Memuat seluruh variabel ke memori sebelum memilih lokasi bisa sangat mahal tanpa perlu, terutama saat bekerja dengan data multi-tahun.</p>
+<p>Memilih satu sel grid hanyalah sebagian kecil dari medan spasial (urutan 0,0001% sel untuk satu variabel pada grid global). Itu mengilustrasikan masalah <em>seleksi</em> — <strong>bukan</strong> berarti hanya 0,0001% byte file fisik yang pasti dibaca. Chunking dan kompresi NetCDF memengaruhi I/O disk aktual.</p>
+<p>Dalam tutorial ini, kita akan menjelajahi beberapa pendekatan ekstraksi titik menggunakan xarray, mulai dari metode yang lugas, lalu secara bertahap memperkenalkan lazy loading, Dask, dan interpolasi spasial.</p>
+<hr />
+<h2 id="yang-akan-anda-pelajari">Yang akan Anda pelajari<a class="headerlink" href="#yang-akan-anda-pelajari" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Topik</th>
+<th>Yang akan Anda bisa lakukan</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Model data NetCDF</td>
+<td>Memahami bagaimana data metocean bergrid distruktur dan diakses</td>
+</tr>
+<tr>
+<td>Lazy loading</td>
+<td>Bekerja dengan dataset tanpa langsung memuat seluruh isinya ke memori</td>
+</tr>
+<tr>
+<td><code>sel</code>, <code>isel</code>, and <code>interp</code></td>
+<td>Memilih metode yang tepat untuk mengekstrak nilai di lokasi geografis</td>
+</tr>
+<tr>
+<td>Chunking Dask</td>
+<td>Memproses dataset yang lebih besar dengan komputasi ter-chunk dan paralel</td>
+</tr>
+<tr>
+<td>Pasca-pemrosesan</td>
+<td>Menurunkan parameter angin dan menyiapkan deret waktu hasil ekstraksi untuk analisis</td>
+</tr>
+<tr>
+<td>Benchmark performa</td>
+<td>Membandingkan waktu eksekusi dan penggunaan memori antar pendekatan ekstraksi</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="prasyarat">Prasyarat<a class="headerlink" href="#prasyarat" title="Permanent link">&para;</a></h2>
+<p>Tidak ada — ini adalah tutorial Monsun Labs pertama yang dipublikasikan.
+Keakraban dasar dengan Python membantu tetapi tidak wajib.</p>
+<hr />
+<h2 id="menjalankan-tutorial">Menjalankan tutorial<a class="headerlink" href="#menjalankan-tutorial" title="Permanent link">&para;</a></h2>
+<p>Klik badge Colab di atas, lalu <strong>Runtime → Run all</strong>.</p>
+<p>Notebook menyiapkan dirinya sendiri: meng-clone repo, menginstal dependensi dari
+<code>requirements-notebook.txt</code>, dan mengunduh file sampel ERA5 (~118 MB) dari
+<a href="https://github.com/monsun-labs/extract-point/releases/tag/v0.1-data">GitHub Releases</a>.
+Tanpa terminal. Tanpa akun CDS. Tanpa penyiapan lokal.</p>
+<p><strong>Alternatif lokal:</strong></p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>git<span class="w"> </span>clone<span class="w"> </span>https://github.com/monsun-labs/extract-point.git
+</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="nb">cd</span><span class="w"> </span>extract-point
+</span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>mkdir<span class="w"> </span>-p<span class="w"> </span>data
+</span><span id="__span-0-4"><a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a>wget<span class="w"> </span>-q<span class="w"> </span>-O<span class="w"> </span>data/era5_sample.nc<span class="w"> </span><span class="se">\</span>
+</span><span id="__span-0-5"><a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a><span class="w">  </span>https://github.com/monsun-labs/extract-point/releases/download/v0.1-data/era5_sample.nc
+</span><span id="__span-0-6"><a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a>pip<span class="w"> </span>install<span class="w"> </span>-r<span class="w"> </span>requirements-notebook.txt
+</span><span id="__span-0-7"><a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a>jupyter<span class="w"> </span>notebook<span class="w"> </span>notebooks/extract_point.ipynb
+</span></code></pre></div>
+<p>Jalankan sel bootstrap <strong>Step 0</strong> jika file sampel belum ada.</p>
+<p>Markdown notebook hasil konversi otomatis (output yang sudah di-commit, tanpa eksekusi ulang): <a href="body/">body.md</a>. Gambar ada di <a href="media/">media/</a>.</p>
+<hr />
+<h2 id="ringkasan-tutorial">Ringkasan tutorial<a class="headerlink" href="#ringkasan-tutorial" title="Permanent link">&para;</a></h2>
+<p>Notebook mandiri, tetapi berikut ini cakupan tiap bagian agar Anda
+tahu apa yang diharapkan sebelum membukanya.</p>
+<h3 id="step-0-penyiapan-lingkungan">Step 0 — Penyiapan lingkungan<a class="headerlink" href="#step-0-penyiapan-lingkungan" title="Permanent link">&para;</a></h3>
+<p>Satu sel bootstrap menangani semuanya di Colab:</p>
+<ul>
+<li>Meng-clone repo (jika perlu)</li>
+<li>Menginstal dependensi tutorial dari <code>requirements-notebook.txt</code></li>
+<li>Mengunduh <code>era5_sample.nc</code> dari GitHub Releases jika belum ada</li>
+<li>Menambahkan <code>src/</code> ke Python path agar <code>extract_utils</code> dapat diimpor</li>
+</ul>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="c1"># On Colab this runs git clone, pip install, and wget automatically.</span>
+</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="c1"># Locally it just resolves DATA_PATH and confirms the file is present.</span>
+</span><span id="__span-1-3"><a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a><span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"✅ Environment ready | repo: </span><span class="si">{</span><span class="n">REPO_ROOT</span><span class="o">.</span><span class="n">name</span><span class="si">}</span><span class="s2"> | data: </span><span class="si">{</span><span class="n">DATA_PATH</span><span class="o">.</span><span class="n">name</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+</span></code></pre></div>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>Sample data OK: era5_sample.nc (~118 MB)
+</span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>✅ Environment ready | repo: extract-point | data: era5_sample.nc
+</span></code></pre></div>
+<hr />
+<h3 id="section-1-cara-kerja-data-bergrid">Section 1 — Cara kerja data bergrid<a class="headerlink" href="#section-1-cara-kerja-data-bergrid" title="Permanent link">&para;</a></h3>
+<h4 id="11-model-data">1.1 Model data<a class="headerlink" href="#11-model-data" title="Permanent link">&para;</a></h4>
+<p>ERA5 bukan tabel. Ini array berdimensi-N berlabel yang disimpan di disk:</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>        time  (8,784 hourly steps for 2024 in the tutorial sample)
+</span><span id="__span-3-2"><a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a>       /
+</span><span id="__span-3-3"><a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a>      /
+</span><span id="__span-3-4"><a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a>     /__________ latitude  (721 points on the global ERA5 grid)
+</span><span id="__span-3-5"><a id="__codelineno-3-5" name="__codelineno-3-5" href="#__codelineno-3-5"></a>     |
+</span><span id="__span-3-6"><a id="__codelineno-3-6" name="__codelineno-3-6" href="#__codelineno-3-6"></a>     |__________ longitude (1440 points on the global ERA5 grid)
+</span></code></pre></div>
+<div class="admonition note">
+<p class="admonition-title">Global vs file sampel</p>
+<p><strong>File sampel tutorial</strong> adalah irisan regional <strong>39 × 39</strong> pada <strong>0.25°</strong> di sekitar Laut Natuna (~118 MB).
+Bidang gelombang ERA5 asli sering disimpan pada <strong>0.5°</strong> secara global; bidang angin umumnya memakai <strong>0.25°</strong>.
+Dalam file ini, semua variabel berbagi grid koordinat 39×39 / 0.25° — anggap koordinat file sebagai acuan untuk pengindeksan.
+Diagram di atas menggambarkan tata letak global konseptual — bukan dimensi file sampel.</p>
+</div>
+<p>Setiap variabel — <code>swh</code>, <code>tp</code>, <code>u10</code>, <code>v10</code> — adalah satu kubus seperti itu.
+Anda menginginkan satu "tusuk" vertikal melalui sumbu waktu di koordinat Anda.
+Memuat seluruh kubus hanya untuk mendapatkan tusuk itu adalah kesalahan yang paling sering dilakukan skrip.</p>
+<h4 id="12-lazy-vs-eager-loading">1.2 Lazy vs eager loading<a class="headerlink" href="#12-lazy-vs-eager-loading" title="Permanent link">&para;</a></h4>
+<p>Salah satu konsep paling berguna saat bekerja dengan xarray adalah perbedaan antara lazy dan eager loading.</p>
+<p>Saat Anda membuka dataset dengan <code>xarray.open_dataset()</code>, xarray umumnya membaca metadata dataset terlebih dahulu alih-alih langsung memuat semua nilai variabel ke memori. Data aktual diakses ketika operasi membutuhkannya, misalnya saat memanggil <code>.compute()</code> atau <code>.values</code>.</p>
+<p>Ini memungkinkan Anda memilih lokasi dan variabel yang dibutuhkan sebelum memicu komputasi.</p>
+<table>
+<thead>
+<tr>
+<th>Metode</th>
+<th>Dimuat ke RAM saat buka?</th>
+<th>Kapan data dibaca</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>pandas.read_csv</code></td>
+<td>✅ Eager — ya</td>
+<td>Segera</td>
+</tr>
+<tr>
+<td><code>xarray.open_dataset</code></td>
+<td>🔵 Lazy</td>
+<td>Hanya saat <code>.compute()</code> / <code>.values</code> dipanggil</td>
+</tr>
+<tr>
+<td><code>xarray</code> + Dask</td>
+<td>🔵 Lazy + chunked</td>
+<td>Dalam blok paralel, sesuai permintaan</td>
+</tr>
+<tr>
+<td><code>netCDF4</code> raw</td>
+<td>✅ Eager</td>
+<td>Segera</td>
+</tr>
+</tbody>
+</table>
+<p>Cara sederhana memikirkannya:</p>
+<ul>
+<li>Membuka dataset seperti memeriksa katalog perpustakaan.</li>
+<li>Memilih lokasi seperti menentukan buku dan halaman yang Anda butuhkan.</li>
+<li>Memanggil <code>.compute()</code> seperti mengambil isi sebenarnya.</li>
+</ul>
+<p>Keuntungannya, Anda dapat mendefinisikan alur kerja ekstraksi terlebih dahulu dan memuat data yang diperlukan hanya saat dibutuhkan.</p>
+<div class="admonition tip">
+<p class="admonition-title">Ukuran file saja bukan aturan mutlak</p>
+<p>Heuristik umum adalah lebih memilih akses lazy setelah file mencapai ratusan megabyte.
+Anggap itu titik awal, bukan ambang keras: tata chunk, kompresi, berapa banyak
+variabel yang Anda sentuh, dan apakah Anda bisa mensubset sebelum <code>.compute()</code> semua
+lebih penting daripada satu batas “~500 MB”.</p>
+</div>
+<h4 id="13-sel-vs-isel-vs-interp">1.3 <code>sel</code> vs <code>isel</code> vs <code>interp</code><a class="headerlink" href="#13-sel-vs-isel-vs-interp" title="Permanent link">&para;</a></h4>
+<p>Tiga cara memilih satu titik — masing-masing dengan kasus penggunaan berbeda:</p>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="c1"># Setup: detect the grid indices properly — never hardcode them</span>
+</span><span id="__span-4-2"><a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span><span class="o">,</span><span class="w"> </span><span class="nn">xarray</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">xr</span>
+</span><span id="__span-4-3"><a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a><span class="n">ds</span> <span class="o">=</span> <span class="n">xr</span><span class="o">.</span><span class="n">open_dataset</span><span class="p">(</span><span class="n">DATA_PATH</span><span class="p">)</span>          <span class="c1"># lazy — instant</span>
+</span><span id="__span-4-4"><a id="__codelineno-4-4" name="__codelineno-4-4" href="#__codelineno-4-4"></a><span class="n">lat_idx</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">abs</span><span class="p">(</span><span class="n">ds</span><span class="o">.</span><span class="n">latitude</span><span class="o">.</span><span class="n">values</span>  <span class="o">-</span> <span class="n">TARGET_LAT</span><span class="p">)</span><span class="o">.</span><span class="n">argmin</span><span class="p">())</span>
+</span><span id="__span-4-5"><a id="__codelineno-4-5" name="__codelineno-4-5" href="#__codelineno-4-5"></a><span class="n">lon_idx</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">abs</span><span class="p">(</span><span class="n">ds</span><span class="o">.</span><span class="n">longitude</span><span class="o">.</span><span class="n">values</span> <span class="o">-</span> <span class="n">TARGET_LON</span><span class="p">)</span><span class="o">.</span><span class="n">argmin</span><span class="p">())</span>
+</span></code></pre></div>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-5-1"><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a>Nearest grid point:  lat[19] = 4.00°N
+</span><span id="__span-5-2"><a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a>                     lon[19] = 108.00°E
+</span></code></pre></div>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-6-1"><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a><span class="c1"># METHOD 1 — sel: label-based, snaps to nearest grid cell</span>
+</span><span id="__span-6-2"><a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a><span class="n">ts_sel</span> <span class="o">=</span> <span class="n">ds</span><span class="p">[</span><span class="s2">"swh"</span><span class="p">]</span><span class="o">.</span><span class="n">sel</span><span class="p">(</span><span class="n">latitude</span><span class="o">=</span><span class="n">TARGET_LAT</span><span class="p">,</span> <span class="n">longitude</span><span class="o">=</span><span class="n">TARGET_LON</span><span class="p">,</span>
+</span><span id="__span-6-3"><a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a>                       <span class="n">method</span><span class="o">=</span><span class="s2">"nearest"</span><span class="p">)</span>
+</span><span id="__span-6-4"><a id="__codelineno-6-4" name="__codelineno-6-4" href="#__codelineno-6-4"></a>
+</span><span id="__span-6-5"><a id="__codelineno-6-5" name="__codelineno-6-5" href="#__codelineno-6-5"></a><span class="c1"># METHOD 2 — isel: index-based (use the derived indices above, not magic numbers)</span>
+</span><span id="__span-6-6"><a id="__codelineno-6-6" name="__codelineno-6-6" href="#__codelineno-6-6"></a><span class="n">ts_isel</span> <span class="o">=</span> <span class="n">ds</span><span class="p">[</span><span class="s2">"swh"</span><span class="p">]</span><span class="o">.</span><span class="n">isel</span><span class="p">(</span><span class="n">latitude</span><span class="o">=</span><span class="n">lat_idx</span><span class="p">,</span> <span class="n">longitude</span><span class="o">=</span><span class="n">lon_idx</span><span class="p">)</span>
+</span><span id="__span-6-7"><a id="__codelineno-6-7" name="__codelineno-6-7" href="#__codelineno-6-7"></a>
+</span><span id="__span-6-8"><a id="__codelineno-6-8" name="__codelineno-6-8" href="#__codelineno-6-8"></a><span class="c1"># METHOD 3 — interp: bilinear, for points that sit between grid cells</span>
+</span><span id="__span-6-9"><a id="__codelineno-6-9" name="__codelineno-6-9" href="#__codelineno-6-9"></a><span class="n">ts_interp</span> <span class="o">=</span> <span class="n">ds</span><span class="p">[</span><span class="s2">"swh"</span><span class="p">]</span><span class="o">.</span><span class="n">interp</span><span class="p">(</span><span class="n">latitude</span><span class="o">=</span><span class="n">TARGET_LAT</span><span class="p">,</span> <span class="n">longitude</span><span class="o">=</span><span class="n">TARGET_LON</span><span class="p">)</span>
+</span><span id="__span-6-10"><a id="__codelineno-6-10" name="__codelineno-6-10" href="#__codelineno-6-10"></a>
+</span><span id="__span-6-11"><a id="__codelineno-6-11" name="__codelineno-6-11" href="#__codelineno-6-11"></a><span class="c1"># None of these have materialised the array yet — all still lazy</span>
+</span></code></pre></div>
+<hr />
+<h3 id="section-2-data">Section 2 — Data<a class="headerlink" href="#section-2-data" title="Permanent link">&para;</a></h3>
+<p>Tutorial memakai <code>era5_sample.nc</code>, file ERA5 yang sudah di-iris:</p>
+<table>
+<thead>
+<tr>
+<th>Properti</th>
+<th>Nilai</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Lokasi</td>
+<td>Laut Natuna, 4°N 108°E (titik grid persis tersedia)</td>
+</tr>
+<tr>
+<td>Grid</td>
+<td><strong>39 × 39</strong> titik; langkah median <strong>0.25°</strong></td>
+</tr>
+<tr>
+<td>Periode</td>
+<td>2024-01-01 → 2024-12-31, per jam (8784 langkah)</td>
+</tr>
+<tr>
+<td>Variabel</td>
+<td><code>swh</code> (Hs), <code>tp</code>, <code>u10</code>, <code>v10</code>, <code>mwd</code>, <code>shts</code>, <code>mdts</code>, <code>mpts</code></td>
+</tr>
+<tr>
+<td>Ukuran</td>
+<td>118,466,500 bytes (~118 MB)</td>
+</tr>
+</tbody>
+</table>
+<p>File di-host di <a href="https://github.com/monsun-labs/extract-point/releases/tag/v0.1-data">GitHub Releases</a>
+dan diunduh otomatis oleh sel bootstrap Step 0.
+Tidak perlu akun Copernicus CDS untuk menjalankan tutorial.</p>
+<p><img alt="Domain unduhan sampel ERA5 di sekitar Laut Natuna" src="media/download_area.png" /></p>
+<hr />
+<h3 id="section-3-empat-metode-ekstraksi">Section 3 — Empat metode ekstraksi<a class="headerlink" href="#section-3-empat-metode-ekstraksi" title="Permanent link">&para;</a></h3>
+<p>Keempat metode mengekstrak titik yang sama: <strong>4°N, 108°E</strong>.
+Perbedaannya pada cara Anda mengatur pembacaan — dan bagaimana itu tercermin dalam <strong>penggunaan memori</strong> versus <strong>byte yang benar-benar dibaca dari disk</strong>.</p>
+<p>RAM puncak adalah yang dipegang proses Anda setelah operasi. I/O disk adalah yang ditarik pustaka NetCDF dari file. Dengan penyimpanan ter-chunk atau terkompresi, membaca satu kolom <code>(lat, lon)</code> masih dapat menyentuh seluruh chunk, jadi penghematan RAM dari seleksi lazy tidak selalu setara dengan pengurangan proporsional byte yang dibaca. Metode di bawah mengukur runtime dan memori; anggap “berapa banyak file yang disentuh” sebagai pertanyaan terpisah yang bergantung format.</p>
+<h4 id="method-1-naif-pola-yang-salah">Method 1 — Naif (pola yang salah)<a class="headerlink" href="#method-1-naif-pola-yang-salah" title="Permanent link">&para;</a></h4>
+<p>Ditampilkan sengaja agar Anda melihat apa yang <em>tidak</em> boleh dilakukan:</p>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-7-1"><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a><span class="n">ds_eager</span> <span class="o">=</span> <span class="n">xr</span><span class="o">.</span><span class="n">open_dataset</span><span class="p">(</span><span class="n">DATA_PATH</span><span class="p">,</span> <span class="n">chunks</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span>  <span class="c1"># forces eager</span>
+</span><span id="__span-7-2"><a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a><span class="n">hs_wrong</span> <span class="o">=</span> <span class="n">ds_eager</span><span class="p">[</span><span class="s2">"swh"</span><span class="p">]</span><span class="o">.</span><span class="n">values</span>                   <span class="c1"># loads EVERYTHING into RAM</span>
+</span><span id="__span-7-3"><a id="__codelineno-7-3" name="__codelineno-7-3" href="#__codelineno-7-3"></a><span class="n">point</span>    <span class="o">=</span> <span class="n">hs_wrong</span><span class="p">[:,</span> <span class="n">lat_idx</span><span class="p">,</span> <span class="n">lon_idx</span><span class="p">]</span>            <span class="c1"># then slices</span>
+</span></code></pre></div>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-8-1"><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a>Loaded full array: 53.4 MB
+</span><span id="__span-8-2"><a id="__codelineno-8-2" name="__codelineno-8-2" href="#__codelineno-8-2"></a>Time: 0.15s
+</span><span id="__span-8-3"><a id="__codelineno-8-3" name="__codelineno-8-3" href="#__codelineno-8-3"></a>❌ Don't do this on a 2 GB file — you'd load 2 GB for one point
+</span></code></pre></div>
+<p>Pada sampel ~118 MB ini terlihat masih dapat ditoleransi.
+Pada unduhan ERA5 multi-tahun, multi-variabel (&gt; 5 GB), ini membuat sebagian besar laptop crash.</p>
+<h4 id="method-2-xarray-lazy-sel-rekomendasi-default">Method 2 — xarray lazy + <code>.sel()</code> ✅ rekomendasi default<a class="headerlink" href="#method-2-xarray-lazy-sel-rekomendasi-default" title="Permanent link">&para;</a></h4>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-9-1"><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a><span class="n">ds</span>       <span class="o">=</span> <span class="n">xr</span><span class="o">.</span><span class="n">open_dataset</span><span class="p">(</span><span class="n">DATA_PATH</span><span class="p">)</span>          <span class="c1"># lazy — reads only the header</span>
+</span><span id="__span-9-2"><a id="__codelineno-9-2" name="__codelineno-9-2" href="#__codelineno-9-2"></a><span class="n">hs_point</span> <span class="o">=</span> <span class="n">ds</span><span class="p">[</span><span class="s2">"swh"</span><span class="p">]</span><span class="o">.</span><span class="n">sel</span><span class="p">(</span>
+</span><span id="__span-9-3"><a id="__codelineno-9-3" name="__codelineno-9-3" href="#__codelineno-9-3"></a>    <span class="n">latitude</span><span class="o">=</span><span class="n">TARGET_LAT</span><span class="p">,</span> <span class="n">longitude</span><span class="o">=</span><span class="n">TARGET_LON</span><span class="p">,</span>
+</span><span id="__span-9-4"><a id="__codelineno-9-4" name="__codelineno-9-4" href="#__codelineno-9-4"></a>    <span class="n">method</span><span class="o">=</span><span class="s2">"nearest"</span><span class="p">,</span>
+</span><span id="__span-9-5"><a id="__codelineno-9-5" name="__codelineno-9-5" href="#__codelineno-9-5"></a><span class="p">)</span><span class="o">.</span><span class="n">compute</span><span class="p">()</span>                                    <span class="c1"># materialises only the selected slice</span>
+</span></code></pre></div>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-10-1"><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a>Extracted 8784 timesteps
+</span><span id="__span-10-2"><a id="__codelineno-10-2" name="__codelineno-10-2" href="#__codelineno-10-2"></a>Memory used: 35.1 KB
+</span><span id="__span-10-3"><a id="__codelineno-10-3" name="__codelineno-10-3" href="#__codelineno-10-3"></a>Time: 0.06s ✅
+</span></code></pre></div>
+<p><strong>~35 KB data array di memori, bukan ~53 MB untuk seluruh variabel.</strong> Hasil sama di titik — dengan catatan I/O di atas untuk file ter-chunk.</p>
+<h4 id="method-3-xarray-dask">Method 3 — xarray + Dask<a class="headerlink" href="#method-3-xarray-dask" title="Permanent link">&para;</a></h4>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-11-1"><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a><span class="n">ds_dask</span> <span class="o">=</span> <span class="n">xr</span><span class="o">.</span><span class="n">open_dataset</span><span class="p">(</span><span class="n">DATA_PATH</span><span class="p">,</span> <span class="n">chunks</span><span class="o">=</span><span class="p">{</span><span class="s2">"time"</span><span class="p">:</span> <span class="mi">500</span><span class="p">})</span>  <span class="c1"># chunked</span>
+</span><span id="__span-11-2"><a id="__codelineno-11-2" name="__codelineno-11-2" href="#__codelineno-11-2"></a><span class="n">hs_dask</span> <span class="o">=</span> <span class="n">ds_dask</span><span class="p">[</span><span class="s2">"swh"</span><span class="p">]</span><span class="o">.</span><span class="n">sel</span><span class="p">(</span>
+</span><span id="__span-11-3"><a id="__codelineno-11-3" name="__codelineno-11-3" href="#__codelineno-11-3"></a>    <span class="n">latitude</span><span class="o">=</span><span class="n">TARGET_LAT</span><span class="p">,</span> <span class="n">longitude</span><span class="o">=</span><span class="n">TARGET_LON</span><span class="p">,</span> <span class="n">method</span><span class="o">=</span><span class="s2">"nearest"</span>
+</span><span id="__span-11-4"><a id="__codelineno-11-4" name="__codelineno-11-4" href="#__codelineno-11-4"></a><span class="p">)</span><span class="o">.</span><span class="n">compute</span><span class="p">()</span>
+</span></code></pre></div>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-12-1"><a id="__codelineno-12-1" name="__codelineno-12-1" href="#__codelineno-12-1"></a>Dask extraction: 8784 timesteps in 0.16s
+</span></code></pre></div>
+<h4 id="kapan-memakai-dask">Kapan memakai Dask<a class="headerlink" href="#kapan-memakai-dask" title="Permanent link">&para;</a></h4>
+<p>Dask memperluas alur kerja ini dengan memungkinkan xarray memproses data dalam potongan lebih kecil.</p>
+<p>Untuk file NetCDF yang relatif kecil, memakai Dask bisa menambah overhead tanpa peningkatan performa yang terasa. Namun saat bekerja dengan dataset lebih besar, banyak variabel, atau periode waktu lebih panjang, pemrosesan ter-chunk dapat membantu mengelola konsumsi memori dan memanfaatkan sumber daya CPU.</p>
+<p>Ukuran chunk yang paling cocok bergantung struktur dataset, format penyimpanan, dan operasi yang dilakukan. Layak bereksperimen dengan konfigurasi berbeda dan membandingkannya pada beban kerja aktual Anda.</p>
+<div class="admonition tip">
+<p class="admonition-title">Titik awal praktis</p>
+<ul>
+<li>Sampel pengajaran (~100 MB): lazy <code>.sel()</code> tanpa Dask biasanya sudah cukup</li>
+<li>Ekstrak multi-GB atau multi-tahun: coba Dask dengan chunk waktu (atau ruang) sesuai perangkat Anda</li>
+<li>Selalu bandingkan dengan baseline lazy sederhana pada <em>file Anda</em> — jangan mengasumsikan Dask selalu lebih cepat</li>
+</ul>
+</div>
+<h4 id="method-4-interpolasi-bilinear-saat-presisi-penting">Method 4 — Interpolasi bilinear (saat presisi penting)<a class="headerlink" href="#method-4-interpolasi-bilinear-saat-presisi-penting" title="Permanent link">&para;</a></h4>
+<p>Bidang gelombang ERA5 asli sering <strong>0.5°</strong> (~55 km) pada grid global (sampel ini menyimpannya pada koordinat 0.25° bersama).
+Jika platform Anda berada di antara sel grid, interpolasi memberi estimasi lebih baik:</p>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-13-1"><a id="__codelineno-13-1" name="__codelineno-13-1" href="#__codelineno-13-1"></a><span class="c1"># Platform at 4.12°N, 108.37°E — between ERA5 grid points</span>
+</span><span id="__span-13-2"><a id="__codelineno-13-2" name="__codelineno-13-2" href="#__codelineno-13-2"></a><span class="n">hs_interp</span> <span class="o">=</span> <span class="n">ds</span><span class="p">[</span><span class="s2">"swh"</span><span class="p">]</span><span class="o">.</span><span class="n">interp</span><span class="p">(</span>
+</span><span id="__span-13-3"><a id="__codelineno-13-3" name="__codelineno-13-3" href="#__codelineno-13-3"></a>    <span class="n">latitude</span><span class="o">=</span><span class="n">TARGET_LAT</span> <span class="o">+</span> <span class="mf">0.12</span><span class="p">,</span>
+</span><span id="__span-13-4"><a id="__codelineno-13-4" name="__codelineno-13-4" href="#__codelineno-13-4"></a>    <span class="n">longitude</span><span class="o">=</span><span class="n">TARGET_LON</span> <span class="o">+</span> <span class="mf">0.37</span><span class="p">,</span>
+</span><span id="__span-13-5"><a id="__codelineno-13-5" name="__codelineno-13-5" href="#__codelineno-13-5"></a>    <span class="n">method</span><span class="o">=</span><span class="s2">"linear"</span><span class="p">,</span>
+</span><span id="__span-13-6"><a id="__codelineno-13-6" name="__codelineno-13-6" href="#__codelineno-13-6"></a><span class="p">)</span><span class="o">.</span><span class="n">compute</span><span class="p">()</span>
+</span></code></pre></div>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-14-1"><a id="__codelineno-14-1" name="__codelineno-14-1" href="#__codelineno-14-1"></a>Mean difference (nearest vs interp): 0.0082 m
+</span><span id="__span-14-2"><a id="__codelineno-14-2" name="__codelineno-14-2" href="#__codelineno-14-2"></a>→ For offshore engineering, use interp for site-specific reports
+</span></code></pre></div>
+<hr />
+<h3 id="section-4-pasca-pemrosesan-dan-ekspor">Section 4 — Pasca-pemrosesan dan ekspor<a class="headerlink" href="#section-4-pasca-pemrosesan-dan-ekspor" title="Permanent link">&para;</a></h3>
+<p>Modul utilitas <code>src/extract_utils.py</code> membungkus seluruh pipeline ekstraksi
+menjadi tiga fungsi yang dapat diimpor:</p>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-15-1"><a id="__codelineno-15-1" name="__codelineno-15-1" href="#__codelineno-15-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">extract_utils</span><span class="w"> </span><span class="kn">import</span> <span class="n">extract_point</span><span class="p">,</span> <span class="n">add_wind_speed</span><span class="p">,</span> <span class="n">quick_stats</span>
+</span><span id="__span-15-2"><a id="__codelineno-15-2" name="__codelineno-15-2" href="#__codelineno-15-2"></a>
+</span><span id="__span-15-3"><a id="__codelineno-15-3" name="__codelineno-15-3" href="#__codelineno-15-3"></a><span class="n">df</span> <span class="o">=</span> <span class="n">extract_point</span><span class="p">(</span><span class="n">DATA_PATH</span><span class="p">,</span> <span class="n">TARGET_LAT</span><span class="p">,</span> <span class="n">TARGET_LON</span><span class="p">)</span>
+</span><span id="__span-15-4"><a id="__codelineno-15-4" name="__codelineno-15-4" href="#__codelineno-15-4"></a><span class="n">df</span> <span class="o">=</span> <span class="n">add_wind_speed</span><span class="p">(</span><span class="n">df</span><span class="p">)</span>   <span class="c1"># adds wind_speed_ms and wind_dir_deg</span>
+</span></code></pre></div>
+<p><code>extract_point</code> menangani penggantian nama variabel, deteksi dimensi, dan
+pemanggilan <code>.compute()</code>. Hasilnya adalah <code>pandas.DataFrame</code> standar
+berindeks datetime UTC — bentuk yang sama untuk alur skrining metocean:
+tabel iklim bulanan, kurva depasan, estimasi weather window,
+atau pemeriksaan nilai ekstrem tahap awal sebelum studi desain bersertifikat.</p>
+<h4 id="kolom-yang-tersedia-setelah-ekstraksi">Kolom yang tersedia setelah ekstraksi<a class="headerlink" href="#kolom-yang-tersedia-setelah-ekstraksi" title="Permanent link">&para;</a></h4>
+<table>
+<thead>
+<tr>
+<th>Kolom</th>
+<th>Variabel sumber</th>
+<th>Satuan</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>hs_m</code></td>
+<td><code>swh</code></td>
+<td>m</td>
+</tr>
+<tr>
+<td><code>tp_s</code></td>
+<td><code>tp</code></td>
+<td>s</td>
+</tr>
+<tr>
+<td><code>wave_dir_deg</code></td>
+<td><code>mwd</code></td>
+<td>°</td>
+</tr>
+<tr>
+<td><code>swell_hs_m</code></td>
+<td><code>shts</code></td>
+<td>m</td>
+</tr>
+<tr>
+<td><code>swell_dir_deg</code></td>
+<td><code>mdts</code></td>
+<td>°</td>
+</tr>
+<tr>
+<td><code>swell_tp_s</code></td>
+<td><code>mpts</code></td>
+<td>s</td>
+</tr>
+<tr>
+<td><code>u10_ms</code></td>
+<td><code>u10</code></td>
+<td>m/s</td>
+</tr>
+<tr>
+<td><code>v10_ms</code></td>
+<td><code>v10</code></td>
+<td>m/s</td>
+</tr>
+<tr>
+<td><code>wind_speed_ms</code></td>
+<td>computed</td>
+<td>m/s</td>
+</tr>
+<tr>
+<td><code>wind_dir_deg</code></td>
+<td>computed</td>
+<td>° (met convention)</td>
+</tr>
+</tbody>
+</table>
+<h4 id="ringkasan-keluaran-laut-natuna-2024">Ringkasan keluaran (Laut Natuna, 2024)<a class="headerlink" href="#ringkasan-keluaran-laut-natuna-2024" title="Permanent link">&para;</a></h4>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-16-1"><a id="__codelineno-16-1" name="__codelineno-16-1" href="#__codelineno-16-1"></a>         u10_ms    v10_ms      hs_m      tp_s  wind_speed_ms  wind_dir_deg
+</span><span id="__span-16-2"><a id="__codelineno-16-2" name="__codelineno-16-2" href="#__codelineno-16-2"></a>count  8784.000  8784.000  8784.000  8784.000       8784.000      8784.000
+</span><span id="__span-16-3"><a id="__codelineno-16-3" name="__codelineno-16-3" href="#__codelineno-16-3"></a>mean     -0.273    -0.243     0.588     5.221          4.249        144.682
+</span><span id="__span-16-4"><a id="__codelineno-16-4" name="__codelineno-16-4" href="#__codelineno-16-4"></a>std       3.021     3.691     0.304     2.104          2.197         99.198
+</span><span id="__span-16-5"><a id="__codelineno-16-5" name="__codelineno-16-5" href="#__codelineno-16-5"></a>min      -7.640   -10.104     0.127     1.998          0.063          0.088
+</span><span id="__span-16-6"><a id="__codelineno-16-6" name="__codelineno-16-6" href="#__codelineno-16-6"></a>50%      -0.446    -0.377     0.522     4.586          4.094        156.546
+</span><span id="__span-16-7"><a id="__codelineno-16-7" name="__codelineno-16-7" href="#__codelineno-16-7"></a>95%       4.621     5.972     1.113     8.740          8.091        330.124
+</span><span id="__span-16-8"><a id="__codelineno-16-8" name="__codelineno-16-8" href="#__codelineno-16-8"></a>max      11.642     9.937     2.612    11.098         12.972        359.997
+</span><span id="__span-16-9"><a id="__codelineno-16-9" name="__codelineno-16-9" href="#__codelineno-16-9"></a>
+</span><span id="__span-16-10"><a id="__codelineno-16-10" name="__codelineno-16-10" href="#__codelineno-16-10"></a>Missing values: 0 across all columns ✅
+</span></code></pre></div>
+<p>DataFrame diekspor ke <code>natuna_timeseries.csv</code>. CSV itu serah terima realistis
+ke analisis hilir: gabung dengan batas kapal, hitung persentil musiman, atau
+prototipe statistik persistensi — lalu pindah ke alat statistik gelombang atau EVA khusus
+setelah langkah skrining selesai.</p>
+<h4 id="plot-deret-waktu-quick-look">Plot deret waktu quick-look<a class="headerlink" href="#plot-deret-waktu-quick-look" title="Permanent link">&para;</a></h4>
+<p>Notebook menghasilkan plot <strong>empat panel</strong> (Hs, Tp, swell Hs, kecepatan angin / arah gelombang)
+untuk tiga bulan pertama 2024 sebagai pemeriksaan visual cepat.</p>
+<p><img alt="Deret waktu quick-look dari output notebook yang di-commit" src="media/output_26_0.png" /></p>
+<hr />
+<h3 id="section-5-benchmark-kecepatan-dan-memori">Section 5 — Benchmark: kecepatan dan memori<a class="headerlink" href="#section-5-benchmark-kecepatan-dan-memori" title="Permanent link">&para;</a></h3>
+<p>Benchmark mengukur <strong>waktu dan RAM puncak</strong> untuk keempat metode — karena
+lazy loading sering tentang ruang memori sama pentingnya dengan kecepatan wall-clock.</p>
+<p><strong>Kondisi yang perlu diingat:</strong></p>
+<ul>
+<li><strong>5.1 — Demo langsung</strong> berjalan pada file pengajaran ~118 MB di lingkungan Anda. Angka
+berbeda menurut mesin, disk, dan versi pustaka; notebook mencetak waktu yang Anda dapatkan.</li>
+<li><strong>5.2 — Grafik yang sudah dihitung</strong> di <code>data/benchmark/</code> berasal dari run maintainer pada file
+ERA5 yang lebih besar. Peserta hanya melihat PNG/CSV — tanpa unduhan multi-GB. Anggap itu hasil
+<em>representatif</em> dalam kondisi yang didokumentasikan bersama aset, bukan jaminan untuk perangkat Anda.</li>
+</ul>
+<p><img alt="Grafik benchmark file besar yang sudah dihitung" src="media/era5_large_benchmark.png" /></p>
+<p>Hasil ilustratif pada sampel pengajaran (orde magnitudo, bukan waktu bersertifikat):</p>
+<table>
+<thead>
+<tr>
+<th>Metode</th>
+<th>Waktu</th>
+<th>RAM puncak</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Naive full load</td>
+<td>~0.5 s</td>
+<td>~110 MB</td>
+</tr>
+<tr>
+<td>xarray lazy + sel</td>
+<td>~0.2 s</td>
+<td>under 1 MB</td>
+</tr>
+<tr>
+<td>xarray + Dask</td>
+<td>~2 s</td>
+<td>~10 MB</td>
+</tr>
+<tr>
+<td>xarray interp</td>
+<td>~1 s</td>
+<td>~7 MB</td>
+</tr>
+</tbody>
+</table>
+<p>Angka pasti bervariasi menurut mesin; notebook mencetak waktu langsung di Section 5.1.</p>
+<div class="admonition note">
+<p class="admonition-title">Mengapa metode naif tidak jauh lebih lambat pada sampel</p>
+<p>File sampel hanya ~118 MB — mudah muat di RAM.
+Pada file ERA5 multi-tahun nyata berukuran beberapa gigabyte, pemuatan naif bisa jauh lebih lama
+dan sering menghabiskan memori sepenuhnya. Pola lazy yang dapat diskalakan.
+Lihat grafik yang sudah dihitung di <code>data/benchmark/</code> (Section 5.2) untuk perilaku
+file besar yang representatif — bukan pengganti benchmark pada beban kerja Anda sendiri.</p>
+</div>
+<hr />
+<h3 id="section-6-statistik-lokasi">Section 6 — Statistik lokasi<a class="headerlink" href="#section-6-statistik-lokasi" title="Permanent link">&para;</a></h3>
+<p>Ringkasan persentil (<code>mean</code>, P90, P99, max) untuk Hs, Tp, swell, dan angin — memakai
+<code>quick_stats()</code> dari <code>extract_utils</code>. Berguna sebagai pemeriksaan sanity data desain tahap awal
+sebelum analisis nilai ekstrem formal.</p>
+<hr />
+<h2 id="struktur-repo">Struktur repo<a class="headerlink" href="#struktur-repo" title="Permanent link">&para;</a></h2>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-17-1"><a id="__codelineno-17-1" name="__codelineno-17-1" href="#__codelineno-17-1"></a>extract-point/
+</span><span id="__span-17-2"><a id="__codelineno-17-2" name="__codelineno-17-2" href="#__codelineno-17-2"></a>├── notebooks/
+</span><span id="__span-17-3"><a id="__codelineno-17-3" name="__codelineno-17-3" href="#__codelineno-17-3"></a>│   └── extract_point.ipynb        ← main tutorial (Colab-ready)
+</span><span id="__span-17-4"><a id="__codelineno-17-4" name="__codelineno-17-4" href="#__codelineno-17-4"></a>├── src/
+</span><span id="__span-17-5"><a id="__codelineno-17-5" name="__codelineno-17-5" href="#__codelineno-17-5"></a>│   └── extract_utils.py           ← extract_point(), add_wind_speed(), quick_stats()
+</span><span id="__span-17-6"><a id="__codelineno-17-6" name="__codelineno-17-6" href="#__codelineno-17-6"></a>├── scripts/
+</span><span id="__span-17-7"><a id="__codelineno-17-7" name="__codelineno-17-7" href="#__codelineno-17-7"></a>│   ├── download_era5.py           ← CDS downloader (maintainers)
+</span><span id="__span-17-8"><a id="__codelineno-17-8" name="__codelineno-17-8" href="#__codelineno-17-8"></a>│   └── plot_download_area.py      ← domain visualizer
+</span><span id="__span-17-9"><a id="__codelineno-17-9" name="__codelineno-17-9" href="#__codelineno-17-9"></a>├── benchmarks/
+</span><span id="__span-17-10"><a id="__codelineno-17-10" name="__codelineno-17-10" href="#__codelineno-17-10"></a>│   ├── benchmark.py               ← standalone benchmark CLI
+</span><span id="__span-17-11"><a id="__codelineno-17-11" name="__codelineno-17-11" href="#__codelineno-17-11"></a>│   └── generate_assets.py         ← build data/benchmark/ charts (maintainers)
+</span><span id="__span-17-12"><a id="__codelineno-17-12" name="__codelineno-17-12" href="#__codelineno-17-12"></a>├── data/
+</span><span id="__span-17-13"><a id="__codelineno-17-13" name="__codelineno-17-13" href="#__codelineno-17-13"></a>│   ├── benchmark/                 ← pre-computed PNG + CSV for Section 5.2
+</span><span id="__span-17-14"><a id="__codelineno-17-14" name="__codelineno-17-14" href="#__codelineno-17-14"></a>│   └── README.md                  ← sample file spec and regen instructions
+</span><span id="__span-17-15"><a id="__codelineno-17-15" name="__codelineno-17-15" href="#__codelineno-17-15"></a>├── requirements-notebook.txt      ← tutorial deps (Colab + local notebook)
+</span><span id="__span-17-16"><a id="__codelineno-17-16" name="__codelineno-17-16" href="#__codelineno-17-16"></a>└── requirements.txt               ← full deps including cartopy / cdsapi
+</span></code></pre></div>
+<p>File NetCDF sampel (<code>era5_sample.nc</code>, ~118 MB) <strong>tidak</strong> ada di git — di-host di
+<a href="https://github.com/monsun-labs/extract-point/releases/tag/v0.1-data">GitHub Releases</a>
+dan diunduh oleh sel Step 0.</p>
+<hr />
+<h2 id="fungsi-utama-di-extract_utilspy">Fungsi utama di <code>extract_utils.py</code><a class="headerlink" href="#fungsi-utama-di-extract_utilspy" title="Permanent link">&para;</a></h2>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-18-1"><a id="__codelineno-18-1" name="__codelineno-18-1" href="#__codelineno-18-1"></a><span class="n">extract_point</span><span class="p">(</span><span class="n">nc_path</span><span class="p">,</span> <span class="n">lat</span><span class="p">,</span> <span class="n">lon</span><span class="p">,</span> <span class="n">variables</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">method</span><span class="o">=</span><span class="s2">"nearest"</span><span class="p">,</span>
+</span><span id="__span-18-2"><a id="__codelineno-18-2" name="__codelineno-18-2" href="#__codelineno-18-2"></a>              <span class="n">chunks</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">rename</span><span class="o">=</span><span class="n">DEFAULT_RENAME</span><span class="p">,</span>
+</span><span id="__span-18-3"><a id="__codelineno-18-3" name="__codelineno-18-3" href="#__codelineno-18-3"></a>              <span class="n">lat_dim</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">lon_dim</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span>
+</span></code></pre></div>
+<p>Membuka file NetCDF secara lazy, mendeteksi otomatis nama dimensi lat/lon, memilih atau
+menginterpolasi di <code>(lat, lon)</code>, menghitung hanya data yang diperlukan, mengganti nama kolom
+menjadi nama yang mudah dibaca, dan mengembalikan <code>pandas.DataFrame</code> berindeks datetime UTC.</p>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-19-1"><a id="__codelineno-19-1" name="__codelineno-19-1" href="#__codelineno-19-1"></a><span class="n">add_wind_speed</span><span class="p">(</span><span class="n">df</span><span class="p">,</span> <span class="n">u_col</span><span class="o">=</span><span class="s2">"u10_ms"</span><span class="p">,</span> <span class="n">v_col</span><span class="o">=</span><span class="s2">"v10_ms"</span><span class="p">)</span>
+</span></code></pre></div>
+<p>Menambahkan <code>wind_speed_ms</code> (magnitudo) dan <code>wind_dir_deg</code> (konvensi meteorologi,
+searah jarum jam dari utara) ke DataFrame.</p>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-20-1"><a id="__codelineno-20-1" name="__codelineno-20-1" href="#__codelineno-20-1"></a><span class="n">quick_stats</span><span class="p">(</span><span class="n">df</span><span class="p">,</span> <span class="n">var</span><span class="p">)</span>
+</span></code></pre></div>
+<p>Mengembalikan mean, std, p50, p90, p95, p99, max, dan count untuk kolom apa pun —
+titik awal statistik gelombang dan analisis depasan.</p>
+<hr />
+<h2 id="open-data">Open data<a class="headerlink" href="#open-data" title="Permanent link">&para;</a></h2>
+<p>Tutorial ini memakai <a href="https://cds.climate.copernicus.eu/datasets/reanalysis-era5-single-levels">ERA5</a>
+dari ECMWF melalui Copernicus Climate Data Store.
+File sampel yang sudah di-iris tidak memerlukan akun — di-host langsung di GitHub Releases.
+Untuk mengunduh irisan ERA5 Anda sendiri, lihat
+<a href="https://github.com/monsun-labs/extract-point/blob/main/scripts/download_era5.py"><code>scripts/download_era5.py</code></a>.
+Lihat <a href="../../open-data/">Tumpukan Data Terbuka</a> untuk catatan akses lengkap.</p>
+<hr />
+<p>Ikuti <a href="https://www.linkedin.com/company/monsunic">Monsun Labs di LinkedIn</a>
+untuk pengumuman rilis.</p>
+<hr />
+<h2 id="penafian">Penafian<a class="headerlink" href="#penafian" title="Permanent link">&para;</a></h2>
+<p><strong>Hanya untuk pendidikan.</strong> Keluaran tidak bersertifikat untuk desain rekayasa,
+pengajuan regulasi, atau pengambilan keputusan operasional.</p>
+
+
+
+
+
+
+
+
+
+  
+  
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+  <script>var tabs=__md_get("__tabs");if(Array.isArray(tabs))e:for(var set of document.querySelectorAll(".tabbed-set")){var labels=set.querySelector(".tabbed-labels");for(var tab of tabs)for(var label of labels.getElementsByTagName("label"))if(label.innerText.trim()===tab){var input=document.getElementById(label.htmlFor);input.checked=!0;continue e}}</script>
+
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-circle-arrow-up" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m16 12-4-4-4 4M12 16V8"/></svg>
+  Kembali ke atas
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="Footer" >
+        
+          
+          <a href="../" class="md-footer__link md-footer__link--prev" aria-label="Sebelumnya: Tutorial">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-arrow-left" viewBox="0 0 24 24"><path d="m12 19-7-7 7-7M19 12H5"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Sebelumnya
+              </span>
+              <div class="md-ellipsis">
+                Tutorial
+              </div>
+            </div>
+          </a>
+        
+        
+          
+          <a href="../../open-data/" class="md-footer__link md-footer__link--next" aria-label="Selanjutnya: Tumpukan Data Terbuka">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Selanjutnya
+              </span>
+              <div class="md-ellipsis">
+                Tumpukan Data Terbuka
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-arrow-right" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+            </div>
+          </a>
+        
+      </nav>
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+    <div class="md-copyright__highlight">
+      Copyright &copy; 2026 Monsun Labs. Kode: <a href="https://github.com/monsun-labs/monsun-labs.github.io/blob/main/LICENSE">MIT</a>. Konten: <a href="LICENSE-CONTENT/">CC-BY 4.0</a>.
+
+    </div>
+  
+  
+    Made with
+    <a href="https://zensical.org/" target="_blank" rel="noopener">
+      Zensical
+    </a>
+  
+</div>
+      
+        
+<div class="md-social">
+  
+    
+    
+    
+    
+      
+      
+    
+    <a href="https://github.com/monsun-labs" target="_blank" rel="noopener" title="github.com" class="md-social__link">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc.--><path fill="currentColor" d="M216.5 362.5c-66-8-112.5-55.5-112.5-117 0-25 9-52 24-70-6.5-16.5-5.5-51.5 2-66 20-2.5 47 8 63 22.5 19-6 39-9 63.5-9s44.5 3 62.5 8.5c15.5-14 43-24.5 63-22 7 13.5 8 48.5 1.5 65.5 16 19 24.5 44.5 24.5 70.5 0 61.5-46.5 108-113.5 116.5 17 11 28.5 35 28.5 62.5v52c0 15 12.5 23.5 27.5 17.5C441 459.5 512 369 512 257 512 115.5 397 0 255.5 0S0 115.5 0 257c0 111 70.5 203 165.5 237.5 13.5 5 26.5-4 26.5-17.5v-40c-7 3-16 5-24 5-33 0-52.5-18-66.5-51.5-5.5-13.5-11.5-21.5-23-23-6-.5-8-3-8-6 0-6 10-10.5 20-10.5 14.5 0 27 9 40 27.5 10 14.5 20.5 21 33 21s20.5-4.5 32-16c8.5-8.5 15-16 21-21"/></svg>
+    </a>
+  
+    
+    
+    
+    
+      
+      
+    
+    <a href="https://www.linkedin.com/company/monsunic" target="_blank" rel="noopener" title="www.linkedin.com" class="md-social__link">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc.--><path fill="currentColor" d="M416 32H31.9C14.3 32 0 46.5 0 64.3v383.4C0 465.5 14.3 480 31.9 480H416c17.6 0 32-14.5 32-32.3V64.3c0-17.8-14.4-32.3-32-32.3M135.4 416H69V202.2h66.5V416zM102.2 96a38.5 38.5 0 1 1 0 77 38.5 38.5 0 1 1 0-77m282.1 320h-66.4V312c0-24.8-.5-56.7-34.5-56.7-34.6 0-39.9 27-39.9 54.9V416h-66.4V202.2h63.7v29.2h.9c8.9-16.8 30.6-34.5 62.9-34.5 67.2 0 79.7 44.3 79.7 101.9z"/></svg>
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog" role="status" aria-atomic="true">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+      
+<div class="md-progress" data-md-component="progress" role="progressbar" aria-label="Loading"></div>
+    
+    
+    
+      
+      
+      
+      
+        
+        
+      <script id="__config" type="application/json">{"annotate":null,"base":"../..","features":["announce.dismiss","content.action.edit","content.code.annotate","content.code.copy","content.code.select","content.footnote.tooltips","content.tabs.link","content.tooltips","navigation.footer","navigation.indexes","navigation.instant","navigation.instant.progress","navigation.instant.prefetch","navigation.path","navigation.prune","navigation.tabs","navigation.tabs.sticky","navigation.top","navigation.path","navigation.tracking","search.highlight","toc.follow"],"redirect":null,"search":"../../assets/javascripts/workers/search.719e0d91.min.js","tags":null,"translations":{"clipboard.copied":"Tersalin ke clipboard","clipboard.copy":"Salin ke clipboard","clipboard.error":"Could not copy to clipboard","search.result.more.one":"1 lagi di halaman ini","search.result.more.other":"# lagi di halaman ini","search.result.none":"Tidak ada dokumen yang sesuai","search.result.one":"1 dokumen ditemukan","search.result.other":"# dokumen ditemukan","search.result.placeholder":"Ketik untuk mulai pencarian","search.result.term.missing":"Tidak ada","select.version":"Pilih versi"},"version":null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.ef37db6d.min.js"></script>
+      
+      
+        <script src="../../javascripts/language-switch.js"></script>
+      
+    
+  </body>
+</html>
