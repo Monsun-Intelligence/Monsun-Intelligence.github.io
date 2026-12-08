@@ -1,5 +1,5 @@
 ---
-title: 'Beyond Moderate sea: What the Metocean Data Shows in the KMP Virgo Transport 8 Capsizing'
+title: 'KMP Virgo Transport 8: Metocean Analysis of the Capsizing'
 date: 2026-11-17
 image: https://awsimages.detik.net.id/community/media/visual/2026/09/13/potret-udara-kapal-virgo-transport-8-yang-terbalik-usai-hilang-kontak-di-laut-jawa-dokbasarnas-1789305610316_169.jpeg?w=700&q=90
 excerpt: Monsun examines wind, waves, and ocean currents around Java Sea Masalembo during the KMP Virgo Transport 8 capsizing — an independent metocean assessment, not an accident investigation.
